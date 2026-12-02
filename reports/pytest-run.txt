@@ -31,4 +31,4 @@ testcases/test_product.py::test_search[\u65e0\u7ed3\u679c\u8fd4\u56de\u7a7a\u521
 testcases/test_product.py::test_category_tree PASSED                     [ 95%]
 testcases/test_product.py::test_detail PASSED                            [100%]
 
-============================= 23 passed in 2.05s ==============================
+============================= 23 passed in 0.89s ==============================
