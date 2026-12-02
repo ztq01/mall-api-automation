@@ -6,7 +6,7 @@
 
 ## 实测结果
 
-本地部署 `mall-portal` 后真实执行：**23 条用例全部通过**（`23 passed in 2.05s`）。
+本地部署 `mall-portal` 后真实执行：**23 条用例全部通过**（`23 passed`）。
 原始输出见 `reports/pytest-run.txt`，调试记录见 `docs/PRACTICE_LOG.md`。
 
 ## 技术栈
