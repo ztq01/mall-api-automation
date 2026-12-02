@@ -3,12 +3,12 @@ from common.http_client import client
 
 
 class CartApi:
-    def add(self, product_id, quantity=1):
-        # 源码中 add 接收 @RequestBody OmsCartItem，字段按实际 DTO 调整
-        return client.post("/cart/add", json={
-            "productId": product_id,
-            "quantity": quantity,
-        })
+    def add(self, product_id, quantity=1, sku_id=None):
+        # 源码中 add 接收 @RequestBody OmsCartItem；确认订单要求 productSkuId 非空
+        payload = {"productId": product_id, "quantity": quantity}
+        if sku_id is not None:
+            payload["productSkuId"] = sku_id
+        return client.post("/cart/add", json=payload)
 
     def list(self):
         return client.get("/cart/list")

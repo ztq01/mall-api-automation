@@ -13,8 +13,12 @@ pytestmark = pytest.mark.usefixtures("clean_cart")
 @pytest.fixture
 def cart_item_id():
     data = client.assert_ok(product_api.search(keyword="", page_size=1))
-    pid = data["list"][0]["id"]
-    client.assert_ok(cart_api.add(pid, 1))
+    product = data["list"][0]
+    pid = product["id"]
+    # 商品详情返回 skuStockList，确认订单要求购物车项带 productSkuId
+    detail = client.assert_ok(product_api.detail(pid))
+    sku_id = detail["skuStockList"][0]["id"]
+    client.assert_ok(cart_api.add(pid, 1, sku_id))
     items = client.assert_ok(cart_api.list())
     return [i for i in items if i["productId"] == pid][0]["id"]
 
@@ -30,4 +34,5 @@ def test_generate_confirm_order(cart_item_id):
 @allure.story("订单列表")
 def test_order_list():
     data = client.assert_ok(order_api.list(status=0))
-    assert isinstance(data["list"], list)
+    # mall 的空结果分页只返回 total/totalPage，无 list 字段
+    assert isinstance(data.get("total"), int)

@@ -5,7 +5,7 @@ env:
   timeout: 10
 
 account:
-  username: "test_user"
+  username: "test"
   password: "123456"
 
 #  mall 默认返回结构：{code, message, data}

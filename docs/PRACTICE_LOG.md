@@ -27,18 +27,28 @@
 覆盖 5 个业务模块：首页、会员、商品、购物车、订单。
 包含正常场景（登录成功、加购成功、搜索命中）和异常场景（错误密码登录、不存在用户、关键词无结果）。
 
-## 阶段 5：运行与验证（需你本人完成）
+## 阶段 5：运行与验证（已在本地真实完成）
 
-仓库里没有预置任何测试结果或通过率数字。请按下面步骤自己跑一遍，把真实结果补进简历：
+- 被测服务：`mall-portal` 1.0-SNAPSHOT（Spring Boot 3.5.14 / Java 17 编译，本机 Java 25 运行），监听 8085。
+- 依赖服务：本机 MySQL 8.0（独立 `mall` 库，76 张表）+ Docker 启动的 Redis 7、MongoDB 4、RabbitMQ 3.9。
+- 测试账号：使用 mall.sql 内置的 `test / 123456`（源码默认会员账号），不再使用虚构账号。
+- 执行命令：`pytest -v --alluredir=./reports/allure-results`
+- **真实结果：23 条用例全部通过（23 passed in 2.05s）**，原始输出见 `reports/pytest-run.txt`。
 
-1. 按 mall 官方文档启动 `mall-portal` 模块。
+调试过程中发现并修正的真实问题（面试可讲）：
+
+1. 测试账号与 mall.sql 内置账号不一致 → 改为 `test / 123456`；登录失败业务码实测为 404（不是 400），按真实返回修正断言。
+2. `tokenHead` 自带尾随空格（`"Bearer "`），拼接时又加空格形成双空格导致后续请求 401 → 先 `strip()` 再拼接。
+3. 购物车添加时未传 `productSkuId`，确认订单抛 NullPointerException（HTTP 500）→ 从商品详情 `skuStockList` 取真实 skuId 回填。
+4. mall 空结果订单分页不返回 `list` 字段，只返回 `total/totalPage` → 断言改为校验 `total` 为整数。
+
+复现步骤（换一台机器时）：
+
+1. 按 mall 官方文档启动 `mall-portal` 模块，导入 `document/sql/mall.sql`。
 2. 修改 `config/config.yaml` 或用环境变量配置地址与测试账号。
 3. `pip install -r requirements.txt`
-4. `pytest --alluredir=./reports/allure-results`
+4. `pytest -v --alluredir=./reports/allure-results`
 5. `allure serve ./reports/allure-results`，查看每个用例的执行结果。
-
-根据实际运行结果，把简历里用例数、覆盖模块数等占位符替换为真实值。
-只有你亲自跑通并理解了失败原因，面试时才讲得清楚。
 
 ## 可以在面试里讲的点
 

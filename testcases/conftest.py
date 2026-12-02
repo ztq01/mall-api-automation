@@ -16,7 +16,8 @@ def login_session():
     body = resp.json()
     assert body.get("code") == 200, f"登录失败: {body.get('message')}，请检查测试账号"
     data = body["data"]
-    client.set_token(data["tokenHead"] + " " + data["token"])
+    # tokenHead 自带尾随空格（"Bearer "），先 strip 再拼接，避免双空格导致 401
+    client.set_token(data["tokenHead"].strip() + " " + data["token"])
     yield
     # 会话结束可在此做清理
 

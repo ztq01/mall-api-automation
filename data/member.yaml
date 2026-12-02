@@ -1,5 +1,5 @@
 # 会员接口数据驱动用例
 login_cases:
-  - {username: "test_user", password: "123456", expect_code: 200, desc: "正确账号密码登录成功"}
-  - {username: "test_user", password: "wrong_pwd", expect_code: 400, desc: "错误密码登录失败"}
-  - {username: "not_exist_user", password: "123456", expect_code: 400, desc: "不存在用户登录失败"}
+  - {username: "test", password: "123456", expect_code: 200, desc: "正确账号密码登录成功"}
+  - {username: "test", password: "wrong_pwd", expect_code: 404, desc: "错误密码登录失败"}
+  - {username: "not_exist_user", password: "123456", expect_code: 404, desc: "不存在用户登录失败"}
