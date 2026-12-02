@@ -1,0 +1,13 @@
+# 被测系统：macrozheng/mall 的 mall-portal 模块
+# 本地部署后修改 base_url；敏感值建议用环境变量覆盖（见 README）
+env:
+  base_url: "http://localhost:8085"
+  timeout: 10
+
+account:
+  username: "test_user"
+  password: "123456"
+
+#  mall 默认返回结构：{code, message, data}
+response:
+  success_code: 200

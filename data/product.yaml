@@ -1,0 +1,5 @@
+# 商品搜索数据驱动用例
+search_cases:
+  - {keyword: "手机", expect_code: 200, desc: "关键词搜索命中"}
+  - {keyword: "", expect_code: 200, desc: "空关键词返回全部"}
+  - {keyword: "不存在的商品xyz123", expect_code: 200, desc: "无结果返回空列表"}

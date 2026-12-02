@@ -1,0 +1,7 @@
+# 首页接口数据驱动用例
+recommend_pages:
+  - {page_size: 4, page_num: 1}
+  - {page_size: 8, page_num: 1}
+  - {page_size: 4, page_num: 2}
+
+cate_parent_ids: [0, 1]
