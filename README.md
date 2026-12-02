@@ -4,6 +4,11 @@
 
 > 被测系统来自 GitHub 开源项目，仓库地址与接口源码出处见 `docs/API_EVIDENCE.md`。本项目只做接口自动化测试练习，不复制被测系统源码。
 
+## 实测结果
+
+本地部署 `mall-portal` 后真实执行：**23 条用例全部通过**（`23 passed in 2.05s`）。
+原始输出见 `reports/pytest-run.txt`，调试记录见 `docs/PRACTICE_LOG.md`。
+
 ## 技术栈
 
 | 用途 | 工具 |
